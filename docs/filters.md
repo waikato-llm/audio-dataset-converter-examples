@@ -87,3 +87,21 @@ adc-convert -l INFO \
     -l INFO \
     -o ./output
 ```
+
+Select 100 random records and rename the files, dropping prefix `Rec_`:
+
+```bash
+adc-convert -b \
+  from-txt-sp \
+    -i "./input/*.txt" \
+  randomize-records \
+    -s 1 \
+  max-records \
+    -m 100 \
+  rename \
+    -f "{name}" \
+    -r "Rec_(.*)" \
+    -g "{1}.wav" \
+  to-txt-sp \
+    -o "./output" 
+```
